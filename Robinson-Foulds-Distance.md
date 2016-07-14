@@ -11,24 +11,19 @@ PLL_EXPORT unsigned int pll_utree_rf_distance(pll_utree_t * t1,
 
 However, if we want to compare one single tree several times (e.g., computing all pairwise distances on a large set of trees), `pll_utree_rf_distance` will add an important computational overhead since the split sets are created and destroyed every time it is called. A lower level approach is computing the split sets for the trees and compare them:
 
-1. Create the splits for the trees:
-
+-1. Create the splits for the trees:
 ```
 PLL_EXPORT pll_split_t * pll_utree_split_create(pll_utree_t * tree,
                                                 unsigned int n_tips,
                                                 unsigned int * n_splits);
 ```
-
-2. Get the RF distance from the splits:
-
+-2. Get the RF distance from the splits:
 ```
 PLL_EXPORT unsigned int pll_utree_split_rf_distance(pll_split_t * s1,
                                                     pll_split_t * s2,
                                                     unsigned int n_tips);
 ```
-
-3. Destroy the splits:
-
+-3. Destroy the splits:
 ```
 PLL_EXPORT void pll_utree_split_destroy(pll_split_t * split_list);
 ```
