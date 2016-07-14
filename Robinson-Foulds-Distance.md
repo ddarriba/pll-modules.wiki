@@ -1,6 +1,6 @@
 The first step is computing the bipartitions (or splits) of each tree. Let's assume we start with the following tree:
 
-<img src="https://raw.githubusercontent.com/ddarriba/randomstuff/master/img/rf001.png" width="40%">
+<img src="https://raw.githubusercontent.com/ddarriba/randomstuff/master/img/rf001.png" width="40%" align="center">
 
 Numbers in nodes are the node id's, and there are 2 constraints here in how the node ids must be set:
 
