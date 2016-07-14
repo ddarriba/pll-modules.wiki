@@ -1,18 +1,18 @@
 ### Tree rearrangements
-* [`pll_utree_TBR()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_TBR)
-* [`pll_utree_SPR()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_SPR)
-* [`pll_utree_NNI()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_NNI)
+* [`pll_utree_TBR()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_TBR)
+* [`pll_utree_SPR()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_SPR)
+* [`pll_utree_NNI()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_NNI)
 
 ### Additional utilities
-* [`pll_utree_traverse_apply()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_traverse_apply)
-* [`pll_utree_is_tip()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_is_tip)
-* [`pll_utree_set_length()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_set_length)
-* [`pll_utree_compute_lk()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_compute_lk)
+* [`pll_utree_traverse_apply()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_traverse_apply)
+* [`pll_utree_is_tip()`](https://github.com/xddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_is_tip)
+* [`pll_utree_set_length()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_set_length)
+* [`pll_utree_compute_lk()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_compute_lk)
 
 ### Data structures
 
-* [`pll_tree_rollback_t`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_tree_rollback_t)
-* [`pll_tree_edge_t`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_tree_edge_t)
+* [`pll_tree_rollback_t`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_tree_rollback_t)
+* [`pll_tree_edge_t`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_tree_edge_t)
 
 ***
 
