@@ -23,3 +23,5 @@ Next, starting at any arbitrary inner node, we compute a postorder traversal foc
 For each inner branch, we define as children the 2 connected branches that were already traversed. The split at the current branch is the sum, or the _logical OR_, of the 2 children splits. Next picture shows how the splits are calculated according to the previous traversal descriptor.
 
 ![Split start](https://raw.githubusercontent.com/ddarriba/randomstuff/master/img/rf004.png)
+
+Finally, we have the set of splits for the current tree. According to the picture above, 000011, 011000 and 011100. In order to compare them easily, we say that the splits are normalized when a certain position has _always_ the same value. For example, we can force position of _tip 0_ (last position) to be always _0_ in the bitvectors. Therefore, the 3 splits would be normalized as 111100, 011000 and 011100.
