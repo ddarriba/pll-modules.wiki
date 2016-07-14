@@ -2,7 +2,7 @@
 
 The very straight forward way to compute the Robinson-Foulds (RF) distance, or symmetric difference, is using the following instruction:
 
-```
+```C
 PLL_EXPORT unsigned int pll_utree_rf_distance(pll_utree_t * t1,
                                               pll_utree_t * t2,
                                               unsigned int n_tips);
@@ -12,19 +12,19 @@ PLL_EXPORT unsigned int pll_utree_rf_distance(pll_utree_t * t1,
 However, if we want to compare one single tree several times (e.g., computing all pairwise distances on a large set of trees), `pll_utree_rf_distance` will add an important computational overhead since the split sets are created and destroyed every time it is called. A lower level approach is computing the split sets for the trees and compare them:
 
 -1. Create the splits for the trees:
-```
+```C
 PLL_EXPORT pll_split_t * pll_utree_split_create(pll_utree_t * tree,
                                                 unsigned int n_tips,
                                                 unsigned int * n_splits);
 ```
 -2. Get the RF distance from the splits:
-```
+```C
 PLL_EXPORT unsigned int pll_utree_split_rf_distance(pll_split_t * s1,
                                                     pll_split_t * s2,
                                                     unsigned int n_tips);
 ```
 -3. Destroy the splits:
-```
+```C
 PLL_EXPORT void pll_utree_split_destroy(pll_split_t * split_list);
 ```
 ## 1. Splitting the tree
@@ -41,7 +41,7 @@ Numbers in nodes are the node id's, and there are 2 constraints here in how the 
 
 We can validate these conditions using the following function:
 
-```
+```C
 PLL_EXPORT int pll_utree_consistency_check(pll_utree_t * t1,
                                            pll_utree_t * t2,
                                            unsigned int n_tips);
@@ -49,7 +49,7 @@ PLL_EXPORT int pll_utree_consistency_check(pll_utree_t * t1,
 
 Or, we can enforce them if there is no inconvenience in changing the node ids:
 
-```
+```C
 PLL_EXPORT int pll_utree_consistency_set(pll_utree_t * t1,
                                          pll_utree_t * t2,
                                          unsigned int n_tips);
