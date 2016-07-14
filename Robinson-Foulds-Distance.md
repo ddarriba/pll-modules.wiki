@@ -1,0 +1,18 @@
+The first step is computing the bipartitions (or splits) of each tree. Let's assume we start with the following tree:
+
+<img src="https://raw.githubusercontent.com/ddarriba/randomstuff/master/img/rf001.png" width="40%">
+
+Numbers in nodes are the node id's, and there are 2 constraints here in how the node ids must be set:
+
+1. Node ids must be sequential from 0 to (2n-3), where n is the number of tip nodes.
+1. Ids from 0 to (n-1) are reserved for tip nodes.
+1. Node ids at the tip nodes must agree between both compared trees (i.e., tip _i_ is matched with the same taxon in both trees).
+
+Every branch can split the tip nodes in 2 subsets. Splits on tip branches are called trivial bipartitions. Internally, each branch is a bitvector with length equal to the number of tips, having bit at position _i_ reserved for tip with id _i_. Bits in the split have values '0' or '1', depending on which side of the branch we can find the correspondent tip. There is no direction in this assignment, so the split _s_ is identical to _~s_ (e.g., 010110 == 101001). First, we define the trivial bipartitions (which won't be part of our final split set, since they are identical in all possible trees sharing the same taxa).
+
+<img src="https://raw.githubusercontent.com/ddarriba/randomstuff/master/img/rf002.png" width="40%">
+
+Next, starting at any arbitrary inner node, we compute a postorder traversal focusing on the inner branches. Inner branches will define our final split set.
+
+<img src="https://raw.githubusercontent.com/ddarriba/randomstuff/master/img/rf003.png" width="40%">
+![Split start](https://raw.githubusercontent.com/ddarriba/randomstuff/master/img/rf004.png)
