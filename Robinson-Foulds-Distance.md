@@ -1,3 +1,7 @@
+# Computing the Robinson-Foulds Distance
+
+## Splitting the tree
+
 The first step is computing the bipartitions (or splits) of each tree. Let's assume we start with the following tree:
 
 <img src="https://raw.githubusercontent.com/ddarriba/randomstuff/master/img/rf001.png" width="40%" align="center">
@@ -15,4 +19,7 @@ Every branch can split the tip nodes in 2 subsets. Splits on tip branches are ca
 Next, starting at any arbitrary inner node, we compute a postorder traversal focusing on the inner branches. Inner branches will define our final split set.
 
 <img src="https://raw.githubusercontent.com/ddarriba/randomstuff/master/img/rf003.png" width="40%">
+
+For each inner branch, we define as children the 2 connected branches that were already traversed. The split at the current branch is the sum, or the _logical OR_, of the 2 children splits. Next picture shows how the splits are calculated according to the previous traversal descriptor.
+
 ![Split start](https://raw.githubusercontent.com/ddarriba/randomstuff/master/img/rf004.png)
