@@ -1,6 +1,6 @@
 # Computing the Robinson-Foulds Distance
 
-## Splitting the tree
+## 1. Splitting the tree
 
 The first step is computing the bipartitions (or splits) of each tree. Let's assume we start with the following tree:
 
@@ -30,7 +30,7 @@ Finally, we have the set of splits for the current tree. According to the pictur
 
 In order to compare them easily, we say that the splits are normalized when a certain position has _always_ the same value. For example, we can force position of _tip 0_ (last position) to be always _0_ in the bitvectors. Therefore, the 3 splits would be normalized as 111100, 011000 and 011100.
 
-## Comparing the split sets
+## 2. Comparing the split sets
 
 Once the split sets for both trees were created and normalized, the Robinson-Foulds distance is the count of the non-shared splits. For example:
 
