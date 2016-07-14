@@ -2,13 +2,27 @@
 * [`pll_utree_TBR()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_TBR)
 * [`pll_utree_SPR()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_SPR)
 * [`pll_utree_NNI()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_NNI)
+* `pll_utree_bisect()`
+* `pll_utree_reconnect()`
+* `pll_utree_prune()`
+* `pll_utree_regraft()`
+* `pll_utree_interchange()`
+* `pll_utree_create_node()`
+* `pll_utree_connect_nodes()`
 
 ### Additional utilities
 * [`pll_utree_traverse_apply()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_traverse_apply)
 * [`pll_utree_is_tip()`](https://github.com/xddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_is_tip)
 * [`pll_utree_set_length()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_set_length)
 * [`pll_utree_compute_lk()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_utree_compute_lk)
-
+* `pll_utree_traverse_apply()`
+* `pll_utree_nodes_at_node_dist()`
+* `pll_utree_nodes_at_edge_dist()`
+* `pll_utree_rf_distance()`
+* `pll_utree_split_rf_distance()`
+* `pll_utree_split_create()`
+* `pll_utree_split_show()`
+* `pll_utree_split_destroy()`
 ### Data structures
 
 * [`pll_tree_rollback_t`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pll_tree_rollback_t)
