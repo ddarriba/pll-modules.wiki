@@ -49,7 +49,8 @@ typedef struct
 
 Block map for random access
 
-###`pll_block_map_t`<a name="block_map"></a>
+###`pll_block_header_t`<a name="block_header"></a>
+
 ```C
 typedef struct
 {
