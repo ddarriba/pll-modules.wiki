@@ -6,9 +6,9 @@
 ## List of flags
 | Flag | Description |
 |-----------------------------|-------------------|
-| `PLLMOD_UTIL_MIXTYPE_FIXED` |  |
-| `PLLMOD_UTIL_MIXTYPE_GAMMA` | Mixture model linked to Gamma rate categories |
-| `PLLMOD_UTIL_MIXTYPE_FREE`  | Mixture model with free rates |
+| _PLLMOD_UTIL_MIXTYPE_FIXED_ |  |
+| _PLLMOD_UTIL_MIXTYPE_GAMMA_ | Mixture model linked to Gamma rate categories |
+| _PLLMOD_UTIL_MIXTYPE_FREE_  | Mixture model with free rates |
 
 ## List of functions
 
