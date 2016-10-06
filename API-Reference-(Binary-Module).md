@@ -92,6 +92,7 @@ Parameters:
 Returns pointer to the file or `NULL` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
 [_index_](#top)
+
 ###`pllmod_binary_open`<a name="bin_open"></a>
 
 ```C
@@ -106,6 +107,7 @@ Parameters:
 
 Returns pointer to the file, or `NULL` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
+[_index_](#top)
 
 ###`pllmod_binary_append_open`<a name="bin_append_open"></a>
 
@@ -121,6 +123,7 @@ Parameters:
 
 Returns pointer to the file or `NULL` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
+[_index_](#top)
 
 ###`pllmod_binary_close`<a name="bin_close"></a>
 
@@ -134,12 +137,16 @@ Parameters:
 
 Returns `PLL_SUCCESS` if OK, or `PLL_FAILURE` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
+[_index_](#top)
+
 ###`pllmod_binary_get_map`<a name="bin_get_map"></a>
 
 ```C
 pll_block_map_t * pllmod_binary_get_map(FILE * bin_file,
                                         unsigned int * n_blocks);
 ```
+
+[_index_](#top)
 
 ###`pllmod_binary_partition_dump`<a name="bin_partition_dump"></a>
 
@@ -158,6 +165,8 @@ Parameters:
 * _attributes:_ Custom attributes for the function. For random access, it should contain at least `PLL_BINARY_ATTRIB_UPDATE_MAP` such that the map is updated accordingly. Also, it can contain `PLLMOD_BIN_ATTRIB_PARTITION_DUMP_CLV` for storing the CLVs and `PLLMOD_BIN_ATTRIB_PARTITION_DUMP_WGT` for storing the pattern weights.
 
 Returns PLL_SUCCESS if OK
+
+[_index_](#top)
 
 ###`pllmod_binary_partition_load`<a name="bin_partition_load"></a>
 
@@ -181,6 +190,8 @@ Parameters:
 
 Returns pointer to the updated (or new) partition, or `NULL` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
+[_index_](#top)
+
 ###`pllmod_binary_clv_dump`<a name="bin_clv_dump"></a>
 
 ```C
@@ -202,6 +213,8 @@ Parameters:
 
 Returns `PLL_SUCCESS` if OK, or `PLL_FAILURE` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
+[_index_](#top)
+
 ###`pllmod_binary_clv_load`<a name="bin_clv_load"></a>
 
 ```C
@@ -213,6 +226,8 @@ int pllmod_binary_clv_load(FILE * bin_file,
                            long int offset);
 ```
 
+[_index_](#top)
+
 ###`pllmod_binary_utree_dump`<a name="bin_utree_dump"></a>
 
 ```C
@@ -223,6 +238,8 @@ int pllmod_binary_utree_dump(FILE * bin_file,
                              unsigned int attributes);
 ```
 
+[_index_](#top)
+
 ###`pllmod_binary_utree_load`<a name="bin_utree_load"></a>
 
 ```C
@@ -231,6 +248,8 @@ pll_utree_t * pllmod_binary_utree_load(FILE * bin_file,
                                        unsigned int * attributes,
                                        long int offset);
 ```
+
+[_index_](#top)
 
 ###`pllmod_binary_custom_dump`<a name="bin_custom_dump"></a>
 
@@ -250,6 +269,8 @@ Parameters:
 * _attributes:_ Custom attributes for the function. For random access, it should contain at least `PLL_BINARY_ATTRIB_UPDATE_MAP` such that the map is updated accordingly.
 
 Returns `PLL_SUCCESS` if OK, or `PLL_FAILURE` if the block could not be dumped (check `pll_errno` and `pll_errmsg`).
+
+[_index_](#top)
 
 ###`pllmod_binary_custom_load`<a name="bin_custom_load"></a>
 
