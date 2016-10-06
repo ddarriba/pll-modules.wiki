@@ -12,6 +12,7 @@
    * [[API Reference|API Reference (Util Module)]]
  * [[Algorithm Module]]
    * [[API Reference|API Reference (Algorithm Module)]]
-* Use cases:
- * [[Computing RF distance|Robinson Foulds Distance]]
+* Use cases (Binary module):
  * [[Saving and loading partitions|Saving Loading partitions]]
+* Use cases (Tree module):
+ * [[Computing RF distance|Robinson Foulds Distance]]
