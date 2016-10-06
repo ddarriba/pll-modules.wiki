@@ -66,11 +66,14 @@ Parameters:
 
 Returns PLL_SUCESS if OK
 
-<a name="bin_get_map"></a>
+###`pllmod_binary_get_map`<a name="bin_get_map"></a>
+
 ```C
 pll_block_map_t * pllmod_binary_get_map(FILE * bin_file,
                                         unsigned int * n_blocks);
 ```
+
+###`pllmod_binary_partition_dump`<a name="bin_partition_dump"></a>
 
 ```C
 int pllmod_binary_partition_dump(FILE * bin_file,
@@ -87,6 +90,8 @@ Parameters:
 * `attributes` the dumped attributes
 
 Returns PLL_SUCCESS if OK
+
+###`pllmod_binary_partition_load`<a name="bin_partition_load"></a>
 
 ```C
 pll_partition_t * pllmod_binary_partition_load(FILE * bin_file,
@@ -108,6 +113,8 @@ Parameters:
 
 Returns pointer to the updated (or new) partition
 
+###`pllmod_binary_clv_dump`<a name="bin_clv_dump"></a>
+
 ```C
 int pllmod_binary_clv_dump(FILE * bin_file,
                            int block_id,
@@ -127,6 +134,8 @@ Parameters:
 
 Returns PLL_SUCCESS if OK
 
+###`pllmod_binary_clv_load`<a name="bin_clv_load"></a>
+
 ```C
 int pllmod_binary_clv_load(FILE * bin_file,
                            int block_id,
@@ -136,6 +145,8 @@ int pllmod_binary_clv_load(FILE * bin_file,
                            long int offset);
 ```
 
+###`pllmod_binary_utree_dump`<a name="bin_utree_dump"></a>
+
 ```C
 int pllmod_binary_utree_dump(FILE * bin_file,
                              int block_id,
@@ -144,12 +155,16 @@ int pllmod_binary_utree_dump(FILE * bin_file,
                              unsigned int attributes);
 ```
 
+###`pllmod_binary_utree_load`<a name="bin_utree_load"></a>
+
 ```C
 pll_utree_t * pllmod_binary_utree_load(FILE * bin_file,
                                        int block_id,
                                        unsigned int * attributes,
                                        long int offset);
 ```
+
+###`pllmod_binary_custom_dump`<a name="bin_custom_dump"></a>
 
 ```C
 int pllmod_binary_custom_dump(FILE * bin_file,
@@ -158,6 +173,8 @@ int pllmod_binary_custom_dump(FILE * bin_file,
                               size_t size,
                               unsigned int attributes);
 ```
+
+###`pllmod_binary_custom_load`<a name="bin_custom_load"></a>
 
 ```C
 void * pllmod_binary_custom_load(FILE * bin_file,
