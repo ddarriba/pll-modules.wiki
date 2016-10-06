@@ -1,15 +1,14 @@
 ## List of structures<a name="top"></a>
 
-* `pllmod_subst_model_t`(#subst_model)
+* [`pllmod_subst_model_t`](#subst_model)
 * [`pllmod_mixture_model_t`](#mixture_model)
 
 ## List of flags
-
+| Flag | Description |
 |-----------------------------|-------------------|
-| `PLLMOD_UTIL_MIXTYPE_FIXED` | ...description... |
-| `PLLMOD_UTIL_MIXTYPE_GAMMA` | ...description... |
-| `PLLMOD_UTIL_MIXTYPE_FREE`  | ...description... |
-|-----------------------------|-------------------|
+| `PLLMOD_UTIL_MIXTYPE_FIXED` |  |
+| `PLLMOD_UTIL_MIXTYPE_GAMMA` | Mixture model linked to Gamma rate categories |
+| `PLLMOD_UTIL_MIXTYPE_FREE`  | Mixture model with free rates |
 
 ## List of functions
 
