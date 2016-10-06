@@ -1,6 +1,6 @@
 ## Functions
 
-* `FILE * pllmod_binary_create`
+* [`FILE * pllmod_binary_create`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Binary-Module)#pllmod_binary_create)
 * `FILE * pllmod_binary_open`
 * `FILE * pllmod_binary_append_open`
 * `int pllmod_binary_close`
@@ -15,6 +15,8 @@
 * `void * pllmod_binary_custom_load`
 
 ## List of functions
+
+### `pllmod_binary_create`
 
 FILE * pllmod_binary_create(const char * filename,
                             pll_binary_header_t * header,
