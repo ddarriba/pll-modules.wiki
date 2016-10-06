@@ -160,7 +160,7 @@ Save a partition to the binary file
 
 Parameters:
 * _bin_file:_ Binary file.
-* _block_id:_ Id of the block for random access, or local id.
+* _block_id:_ Custom block identifier. It is also the index for finding the offset in the random access map. For instance, the client code can define block_id=1..10 for partitions, 11..20 for trees, etc. There are no constraints for sequential access files, but it must be unique for random access.
 * _partition:_ The partition to save.
 * _attributes:_ Custom attributes for the function. For random access, it should contain at least `PLL_BINARY_ATTRIB_UPDATE_MAP` such that the map is updated accordingly. Also, it can contain `PLLMOD_BIN_ATTRIB_PARTITION_DUMP_CLV` for storing the CLVs and `PLLMOD_BIN_ATTRIB_PARTITION_DUMP_WGT` for storing the pattern weights.
 
@@ -181,7 +181,7 @@ Load a partition from the binary file
 
 Parameters:
 * _bin_file:_ binary file.
-* _block_id:_ id of the block for random access.
+* _block_id:_ Custom block identifier.
 * _partition:_ if NULL, creates a new partition.
 * _attributes:_ the loaded attributes.
 * _offset:_ offset to the data block, if known.
@@ -206,7 +206,7 @@ Save a partition to the binary file
 
 Parameters:
 * _bin_file:_ binary file.
-* _block_id:_ id of the block for random access, or local id.
+* _block_id:_ Custom block identifier. It is also the index for finding the offset in the random access map. For instance, the client code can define block_id=1..10 for partitions, 11..20 for trees, etc. There are no constraints for sequential access files, but it must be unique for random access.
 * _partition:_ the partition containing the saved CLV.
 * _clv_index:_ the index of the CLV.
 * _attributes:_ Custom attributes for the function. For random access, it should contain at least `PLL_BINARY_ATTRIB_UPDATE_MAP` such that the map is updated accordingly.
@@ -263,7 +263,7 @@ int pllmod_binary_custom_dump(FILE * bin_file,
 
 Parameters:
 * _bin_file:_ The file pointer returned by the previous function.
-* _block_id:_ A custom block id. If access is random, it should be unique.
+* _block_id:_ Custom block identifier. It is also the index for finding the offset in the random access map. For instance, the client code can define block_id=1..10 for partitions, 11..20 for trees, etc. There are no constraints for sequential access files, but it must be unique for random access. There are no constraints for sequential access files, but it must be unique for random access.
 * _data:_ The memory block to be saved.
 * _size:_ The size of _data_.
 * _attributes:_ Custom attributes for the function. For random access, it should contain at least `PLL_BINARY_ATTRIB_UPDATE_MAP` such that the map is updated accordingly.
