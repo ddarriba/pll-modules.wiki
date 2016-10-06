@@ -52,6 +52,7 @@ typedef struct
 Block map for random access
 
 [_index_](#top)
+
 ###`pll_block_header_t`<a name="block_header"></a>
 
 ```C
@@ -67,6 +68,8 @@ typedef struct
 ```
 
 Header stored before each block. If the binary file was created for random access, it may be important that attributes contain `PLLMOD_BIN_ATTRIB_UPDATE_MAP` such that the block map is updated. Otherwise the block will be only accessible sequentially after reading the previous block.
+
+[_index_](#top)
 
 ## Function descriptions
 
@@ -88,6 +91,7 @@ Parameters:
 
 Returns pointer to the file or `NULL` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
+[_index_](#top)
 ###`pllmod_binary_open`<a name="bin_open"></a>
 
 ```C
