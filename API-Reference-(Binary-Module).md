@@ -78,10 +78,10 @@ FILE * pllmod_binary_create(const char * filename,
 Creates a new binary file for writing.
 
 Parameters:
-*  `filename` file to create
-*  `header` file header
+*  `filename` File to create
+*  `header` Output parameter filled with the initial header information. In general users do not need to care about it anymore after calling this function.
 *  `access_type` Should be either `PLLMOD_BIN_ACCESS_SEQUENTIAL` for sequential access file, or `PLLMOD_BIN_ACCESS_RANDOM` for random access file.
-*  `n_blocks` if access is random, the (maximum) number of blocks that the file header can handle
+*  `n_blocks` If _access_type_ is PLL_BINARY_ACCESS_RANDOM, we need to know or estimate a (maximum) number of blocks that will be stored in the file such that the space for the map can be allocated.
 
 Returns pointer to the file
 
@@ -234,6 +234,15 @@ int pllmod_binary_custom_dump(FILE * bin_file,
                               size_t size,
                               unsigned int attributes);
 ```
+
+Parameters:
+* _bin_file:_ The file pointer returned by the previous function.
+* _block_id:_ A custom block id. If access is random, it should be unique.
+* _data:_ The memory block to be saved.
+* _size:_ The size of _data_.
+* _attributes:_ Custom attributes for the function. For random access, it should contain at least `PLL_BINARY_ATTRIB_UPDATE_MAP` such that the map is updated accordingly.
+
+Returns `PLL_FAILURE` if the block could not be dumped, `PLL_SUCCESS` otherwise.
 
 ###`pllmod_binary_custom_load`<a name="bin_custom_load"></a>
 
