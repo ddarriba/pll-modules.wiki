@@ -1,4 +1,10 @@
-## Functions
+## List of structures
+
+* [`pll_binary_header_t`](#bin_header)
+* [`pll_block_map_t`](#block_map)
+* [`pll_block_header_t`](#block_header)
+
+## List of functions
 
 * [`FILE * pllmod_binary_create`](#bin_create)
 * [`FILE * pllmod_binary_open`](#bin_open)
@@ -14,15 +20,69 @@
 * [`int pllmod_binary_custom_dump`](#bin_custom_dump)
 * [`void * pllmod_binary_custom_load`](#bin_custom_load)
 
-## List of functions
+## Structure descriptions
+
+###`pll_binary_header_t`<a name="bin_header"></a>
+
+```C
+typedef struct
+{
+  unsigned int n_blocks;      //! number of blocks in the file
+  unsigned int max_blocks;    //! maximum number of blocks (size of block map)
+  unsigned int access_type;   //! PLLMOD_BIN_ACCESS_{SEQUENTIAL|RANDOM}
+  char pad[4];                //! padding
+  long map_offset;            //! offset of the block map
+} pll_binary_header_t;
+```
+
+This is the main header of the binary stream. Access type can be sequential or random. If sequential, right after the header comes the first block, and we can jump from one block to the next one using `block_len`. If access is random, after the header comes a table with the offsets of the different blocks, such can we access directly.
+
+###`pll_block_map_t`<a name="block_map"></a>
+
+```C
+typedef struct
+{
+  long block_id;             //! user-defined block id
+  long block_offset;         //! offset in the file
+} pll_block_map_t;
+```
+
+Block map for random access
+
+###`pll_block_map_t`<a name="block_map"></a>
+```C
+typedef struct
+{
+  long block_id;             //! user-defined block id
+  unsigned int type;         //! block type PLLMOD_BIN_BLOCK_...
+  unsigned int attributes;   //! custom block attributes
+  unsigned int alignment;    //! if memory should be aligned
+  char pad[4];               //! padding
+  size_t block_len;          //! block length
+} pll_block_header_t;
+```
+
+Header stored before each block. If the binary file was created for random access, it may be important that attributes contain `PLLMOD_BIN_ATTRIB_UPDATE_MAP` such that the block map is updated. Otherwise the block will be only accessible sequentially after reading the previous block.
+
+## Function descriptions
 
 ### `pllmod_binary_create`<a name="bin_create"></a>
 
+```C
 FILE * pllmod_binary_create(const char * filename,
                             pll_binary_header_t * header,
                             unsigned int access_type,
                             unsigned int n_blocks);
+```
+Creates a new binary file for writing.
 
+Parameters:
+*  `filename` file to create
+*  `header` file header
+*  `access_type` Should be either `PLLMOD_BIN_ACCESS_SEQUENTIAL` for sequential access file, or `PLLMOD_BIN_ACCESS_RANDOM` for random access file.
+*  `n_blocks` if access is random, the (maximum) number of blocks that the file header can handle
+
+Returns pointer to the file
 
 ###`pllmod_binary_open`<a name="bin_open"></a>
 
