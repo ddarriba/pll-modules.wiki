@@ -5,9 +5,11 @@
 
 ## List of flags
 
+|-----------------------------|-------------------|
 | `PLLMOD_UTIL_MIXTYPE_FIXED` | ...description... |
 | `PLLMOD_UTIL_MIXTYPE_GAMMA` | ...description... |
 | `PLLMOD_UTIL_MIXTYPE_FREE`  | ...description... |
+|-----------------------------|-------------------|
 
 ## List of functions
 
