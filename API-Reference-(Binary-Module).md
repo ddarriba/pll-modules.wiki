@@ -78,12 +78,12 @@ FILE * pllmod_binary_create(const char * filename,
 Creates a new binary file for writing.
 
 Parameters:
-*  `filename` File to create
-*  `header` Output parameter filled with the initial header information. In general users do not need to care about it anymore after calling this function.
-*  `access_type` Should be either `PLLMOD_BIN_ACCESS_SEQUENTIAL` for sequential access file, or `PLLMOD_BIN_ACCESS_RANDOM` for random access file.
-*  `n_blocks` If _access_type_ is PLL_BINARY_ACCESS_RANDOM, we need to know or estimate a (maximum) number of blocks that will be stored in the file such that the space for the map can be allocated.
+*  _filename:_ File to create
+*  _header:_ Output parameter filled with the initial header information. In general users do not need to care about it anymore after calling this function.
+*  _access_type:_ Should be either `PLLMOD_BIN_ACCESS_SEQUENTIAL` for sequential access file, or `PLLMOD_BIN_ACCESS_RANDOM` for random access file.
+*  _n_blocks:_ If _access_type_ is PLL_BINARY_ACCESS_RANDOM, we need to know or estimate a (maximum) number of blocks that will be stored in the file such that the space for the map can be allocated.
 
-Returns pointer to the file
+Returns pointer to the file or `NULL` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
 ###`pllmod_binary_open`<a name="bin_open"></a>
 
@@ -94,10 +94,10 @@ FILE * pllmod_binary_open(const char * filename,
 Open a binary file for reading.
 
 Parameters:
- *  `filename` file to read from
- *  `header` file header
+ *  `filename` Binary file to read from.
+ *  `header` File header (_output parameter_).
 
-Returns pointer to the file
+Returns pointer to the file, or `NULL` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
 
 ###`pllmod_binary_append_open`<a name="bin_append_open"></a>
@@ -106,13 +106,13 @@ Returns pointer to the file
 FILE * pllmod_binary_append_open(const char * filename,
                                  pll_binary_header_t * header);
 ```
-Open file for appending
+Opens an already created binary file for appending.
 
 Parameters:
- * `filename` file to append to
- * `header` file header
+ * _filename:_ File to append to.
+ * _header:_ File header.
 
-Returns pointer to the file
+Returns pointer to the file or `NULL` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
 
 ###`pllmod_binary_close`<a name="bin_close"></a>
@@ -123,9 +123,9 @@ int pllmod_binary_close(FILE * bin_file);
 Close the binary file
 
 Parameters:
-* `bin_file` the file
+* _bin_file:_ Binary file to close.
 
-Returns PLL_SUCESS if OK
+Returns `PLL_SUCCESS` if OK, or `PLL_FAILURE` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
 ###`pllmod_binary_get_map`<a name="bin_get_map"></a>
 
@@ -145,10 +145,10 @@ int pllmod_binary_partition_dump(FILE * bin_file,
 Save a partition to the binary file
 
 Parameters:
-* `bin_file` binary file
-* `block_id` id of the block for random access, or local id
-* `partition` the saved partition
-* `attributes` the dumped attributes
+* _bin_file:_ Binary file.
+* _block_id:_ Id of the block for random access, or local id.
+* _partition:_ The partition to save.
+* _attributes:_ Custom attributes for the function. For random access, it should contain at least `PLL_BINARY_ATTRIB_UPDATE_MAP` such that the map is updated accordingly. Also, it can contain `PLLMOD_BIN_ATTRIB_PARTITION_DUMP_CLV` for storing the CLVs and `PLLMOD_BIN_ATTRIB_PARTITION_DUMP_WGT` for storing the pattern weights.
 
 Returns PLL_SUCCESS if OK
 
@@ -164,15 +164,15 @@ pll_partition_t * pllmod_binary_partition_load(FILE * bin_file,
 Load a partition from the binary file
 
 Parameters:
-* `bin_file` binary file
-* `block_id` id of the block for random access
-* `partition` if NULL, creates a new partition
-* `attributes` the loaded attributes
-* `offset` offset to the data block, if known
-  * `0`, if access is sequential
-  * `PLLMOD_BIN_ACCESS_SEEK`, for searching in the file header
+* _bin_file:_ binary file.
+* _block_id:_ id of the block for random access.
+* _partition:_ if NULL, creates a new partition.
+* _attributes:_ the loaded attributes.
+* _offset:_ offset to the data block, if known.
+  * `0`, if access is sequential.
+  * `PLLMOD_BIN_ACCESS_SEEK`, for searching in the file header.
 
-Returns pointer to the updated (or new) partition
+Returns pointer to the updated (or new) partition, or `NULL` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
 ###`pllmod_binary_clv_dump`<a name="bin_clv_dump"></a>
 
@@ -187,13 +187,13 @@ int pllmod_binary_clv_dump(FILE * bin_file,
 Save a partition to the binary file
 
 Parameters:
-* `bin_file` binary file
-* `block_id` id of the block for random access, or local id
-* `partition` the partition containing the saved CLV
-* `clv_index` the index of the CLV
-* `attributes` the dumped attributes
+* _bin_file:_ binary file.
+* _block_id:_ id of the block for random access, or local id.
+* _partition:_ the partition containing the saved CLV.
+* _clv_index:_ the index of the CLV.
+* _attributes:_ Custom attributes for the function. For random access, it should contain at least `PLL_BINARY_ATTRIB_UPDATE_MAP` such that the map is updated accordingly.
 
-Returns PLL_SUCCESS if OK
+Returns `PLL_SUCCESS` if OK, or `PLL_FAILURE` if an error occurs (check `pll_errno` and `pll_errmsg`).
 
 ###`pllmod_binary_clv_load`<a name="bin_clv_load"></a>
 
@@ -242,7 +242,7 @@ Parameters:
 * _size:_ The size of _data_.
 * _attributes:_ Custom attributes for the function. For random access, it should contain at least `PLL_BINARY_ATTRIB_UPDATE_MAP` such that the map is updated accordingly.
 
-Returns `PLL_FAILURE` if the block could not be dumped, `PLL_SUCCESS` otherwise.
+Returns `PLL_SUCCESS` if OK, or `PLL_FAILURE` if the block could not be dumped (check `pll_errno` and `pll_errmsg`).
 
 ###`pllmod_binary_custom_load`<a name="bin_custom_load"></a>
 
