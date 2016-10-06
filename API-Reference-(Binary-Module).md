@@ -1,4 +1,4 @@
-## List of structures
+## List of structures<a name="top"></a>
 
 * [`pll_binary_header_t`](#bin_header)
 * [`pll_block_map_t`](#block_map)
@@ -36,6 +36,8 @@ typedef struct
 ```
 
 This is the main header of the binary stream. Access type can be sequential or random. If sequential, right after the header comes the first block, and we can jump from one block to the next one using `block_len`. If access is random, after the header comes a table with the offsets of the different blocks, such can we access directly.
+
+[^](#top)
 
 ###`pll_block_map_t`<a name="block_map"></a>
 
