@@ -1,7 +1,7 @@
 ## Functions
 
 * [`FILE * pllmod_binary_create`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Binary-Module)#pllmod_binary_create)
-* `FILE * pllmod_binary_open`
+* [`FILE * pllmod_binary_open`](#bin_append_open)
 * `FILE * pllmod_binary_append_open`
 * `int pllmod_binary_close`
 * `pll_block_map_t * pllmod_binary_get_map`
@@ -35,6 +35,7 @@ Parameters:
 
 Returns pointer to the file
 
+###`pllmod_binary_append_open`<a name="bin_append_open"></a>
 ```C
 FILE * pllmod_binary_append_open(const char * filename,
                                  pll_binary_header_t * header);
