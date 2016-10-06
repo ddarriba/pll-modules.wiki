@@ -7,11 +7,11 @@ Welcome to the `pll-modules` wiki! You will find here more documentation materia
 ## A Beginner's guide to `libpll`
 
 ## Modules
-| Module    | Prefix       | Description             |
-|-----------|--------------|-------------------------|
-| [[binary|Binary Module]]    | pllmod_bin_  | Binary I/O              |
-| [[msa|Msa Module]]       | pllmod_msa_  | MSA management          |
-| [[optimize|Optimize Module]]  | pllmod_opt_  | Optimization algorithms |
-| [[tree|Tree Module]]      | pllmod_tree_ | Tree management         |
-| [[util|Util Module]]      | pllmod_util_ | Convenience functions   |
-| [[algorithm|Algorithm Module]] | pllmod_algo_ | High level algorithms   |
+| Module    | Prefix       | Description             | API |
+|-----------|--------------|-------------------------|-------------------------|
+| [[binary|Binary Module]]    | pllmod_bin_  | Binary I/O | [[API Reference|API Reference (Binary Module)]] |
+| [[msa|Msa Module]]       | pllmod_msa_  | MSA management | [[API Reference|API Reference (Msa Module)]] |
+| [[optimize|Optimize Module]]  | pllmod_opt_  | Optimization algorithms | [[API Reference|API Reference (Optimize Module)]] |
+| [[tree|Tree Module]]      | pllmod_tree_ | Tree management | [[API Reference|API Reference (Tree Module)]] |
+| [[util|Util Module]]      | pllmod_util_ | Convenience functions | [[API Reference|API Reference (Util Module)]] |
+| [[algorithm|Algorithm Module]] | pllmod_algo_ | High level algorithms | [[API Reference|API Reference (Algorithm Module)]] |
