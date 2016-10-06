@@ -1,27 +1,30 @@
 ## Functions
 
-* [`FILE * pllmod_binary_create`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Binary-Module)#pllmod_binary_create)
-* [`FILE * pllmod_binary_open`](#bin_append_open)
-* `FILE * pllmod_binary_append_open`
-* `int pllmod_binary_close`
-* `pll_block_map_t * pllmod_binary_get_map`
-* `int pllmod_binary_partition_dump`
-* `pll_partition_t * pllmod_binary_partition_load`
-* `int pllmod_binary_clv_dump`
-* `int pllmod_binary_clv_load`
-* `int pllmod_binary_utree_dump`
-* `pll_utree_t * pllmod_binary_utree_load`
-* `int pllmod_binary_custom_dump`
-* `void * pllmod_binary_custom_load`
+* [`FILE * pllmod_binary_create`](#bin_create)
+* [`FILE * pllmod_binary_open`](#bin_open)
+* [`FILE * pllmod_binary_append_open`](#bin_append_open)
+* [`int pllmod_binary_close`](#bin_close)
+* [`pll_block_map_t * pllmod_binary_get_map`](#bin_get_map)
+* [`int pllmod_binary_partition_dump`](#bin_partition_dump)
+* [`pll_partition_t * pllmod_binary_partition_load`](#bin_partition_load)
+* [`int pllmod_binary_clv_dump`](#bin_clv_dump)
+* [`int pllmod_binary_clv_load`](#bin_clv_load)
+* [`int pllmod_binary_utree_dump`](#bin_utree_dump)
+* [`pll_utree_t * pllmod_binary_utree_load`](#bin_utree_load)
+* [`int pllmod_binary_custom_dump`](#bin_custom_dump)
+* [`void * pllmod_binary_custom_load`](#bin_custom_load)
 
 ## List of functions
 
-### `pllmod_binary_create`
+### `pllmod_binary_create`<a name="bin_create"></a>
 
 FILE * pllmod_binary_create(const char * filename,
                             pll_binary_header_t * header,
                             unsigned int access_type,
                             unsigned int n_blocks);
+
+
+###`pllmod_binary_open`<a name="bin_open"></a>
 
 ```C
 FILE * pllmod_binary_open(const char * filename,
@@ -35,7 +38,9 @@ Parameters:
 
 Returns pointer to the file
 
+
 ###`pllmod_binary_append_open`<a name="bin_append_open"></a>
+
 ```C
 FILE * pllmod_binary_append_open(const char * filename,
                                  pll_binary_header_t * header);
@@ -48,6 +53,9 @@ Parameters:
 
 Returns pointer to the file
 
+
+###`pllmod_binary_close`<a name="bin_close"></a>
+
 ```C
 int pllmod_binary_close(FILE * bin_file);
 ```
@@ -58,6 +66,7 @@ Parameters:
 
 Returns PLL_SUCESS if OK
 
+<a name="bin_get_map"></a>
 ```C
 pll_block_map_t * pllmod_binary_get_map(FILE * bin_file,
                                         unsigned int * n_blocks);
