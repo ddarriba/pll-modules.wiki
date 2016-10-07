@@ -4,6 +4,9 @@ Welcome to the `pll-modules` wiki! You will find here more documentation materia
 
 ## Download and Install
 
+1. Download the latest distribution at [https://github.com/ddarriba/pll-modules/releases]
+1. Run ./configure && make && make install
+
 ## A Beginner's guide to `libpll`
 
 ## Modules
