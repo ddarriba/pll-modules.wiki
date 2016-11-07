@@ -2,7 +2,7 @@ Welcome to the `pll-modules` wiki! You will find here more documentation materia
 
 ## Contributing to `pll-modules`
 
-`pll-modules` follows the same rules as libpll. You can read about pll coding style here: [https://github.com/xflouris/libpll/wiki/Contributing-to-libpll]
+`pll-modules` follows the same rules as libpll. You can read about pll coding style here: [Contributing to libpll](https://github.com/xflouris/libpll/wiki/Contributing-to-libpll)
 
 On top of that, a few rules apply to the modular structure.
 
@@ -12,7 +12,7 @@ On top of that, a few rules apply to the modular structure.
 
 ## Download and Install
 
-1. Download the latest distribution at [https://github.com/ddarriba/pll-modules/releases]
+1. Download the latest distribution at [Releases](https://github.com/ddarriba/pll-modules/releases)
 1. Run ./configure && make && make install
 
 ## A Beginner's guide to `libpll`
