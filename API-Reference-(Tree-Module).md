@@ -23,6 +23,7 @@
 * `pll_utree_split_create()`
 * `pll_utree_split_show()`
 * `pll_utree_split_destroy()`
+* ``
 
 ### Data structures
 
@@ -160,3 +161,23 @@ double pll_utree_compute_lk(pll_partition_t * partition,
 ```
 
 Computes the likelihood directly from a tree structure, rooted at `tree` without the need to build a traversal descriptor. The last 2 arguments, `update_pmatrices` and `update_partials` are flags that determine whether the p-matrices or conditional likelihood vectors should be recomputed.
+
+##### `pllmod_utree_serialize`
+
+```C
+pll_utree_t * pllmod_utree_serialize(pll_utree_t const * tree, 
+                                     unsigned int tip_count);
+```
+
+Serializes an unrooted tree structure such that it can be easily be shared between processes or saved into a binary file. Only node and branch fix-length attributes are saved, so for example tips/node names or data pointers are set to NULL. 
+
+Returns an array of `2*tip_count - 3` (i.e., the number of nodes), but all pointers are set to NULL, so keep in mind that you need to call `pllmod_utree_expand` before using the return value as a regular tree structure.
+
+##### `pllmod_utree_expand`
+
+```C
+pll_utree_t * pllmod_utree_expand(pll_utree_t const * serialized_tree,
+                                  unsigned int tip_count);
+```
+
+Expands a serialized unrooted tree structure into a functional tree. The input arguments are not changed.
