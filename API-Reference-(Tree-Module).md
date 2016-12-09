@@ -23,7 +23,8 @@
 * `pll_utree_split_create()`
 * `pll_utree_split_show()`
 * `pll_utree_split_destroy()`
-* ``
+* [`pllmod_utree_serialize()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pllmod_utree_serialize)
+* [`pllmod_utree_expand()`](https://github.com/ddarriba/pll-modules/wiki/API-Reference-(Tree-Module)#pllmod_utree_expand)
 
 ### Data structures
 
