@@ -38,7 +38,7 @@
 ##### `pll_utree_TBR`
 
 ```C
-int pll_utree_TBR(pll_unode_t * b_edge,
+int pll_utree_tbr(pll_unode_t * b_edge,
                   pll_tree_edge_t * r_edge,
                   pll_tree_rollback_t * rollback_info);
 ```
@@ -62,7 +62,7 @@ Applies a TBR move (tree bisection and reconnection) to the tree by bisecting th
 ##### `pll_utree_SPR`
 
 ```C
-int pll_utree_SPR(pll_unode_t * p_edge,
+int pll_utree_spr(pll_unode_t * p_edge,
                   pll_unode_t * r_edge,
                   pll_tree_rollback_t * rollback_info);
 ```
@@ -87,7 +87,7 @@ Applies a SPR move (subtree pruning and regrafting) to the tree by prunning `p_e
 ##### `pll_utree_NNI`
 
 ```C
-int pll_utree_NNI(pll_unode_t * edge,
+int pll_utree_nni(pll_unode_t * edge,
                   int type,
                   pll_tree_rollback_t * rollback_info);
 ```
