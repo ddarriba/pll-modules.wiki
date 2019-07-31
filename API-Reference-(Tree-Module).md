@@ -38,7 +38,7 @@
 ##### `pll_utree_TBR`
 
 ```C
-int pll_utree_TBR(pll_utree_t * b_edge,
+int pll_utree_TBR(pll_unode_t * b_edge,
                   pll_tree_edge_t * r_edge,
                   pll_tree_rollback_t * rollback_info);
 ```
@@ -62,8 +62,8 @@ Applies a TBR move (tree bisection and reconnection) to the tree by bisecting th
 ##### `pll_utree_SPR`
 
 ```C
-int pll_utree_SPR(pll_utree_t * p_edge,
-                  pll_utree_t * r_edge,
+int pll_utree_SPR(pll_unode_t * p_edge,
+                  pll_unode_t * r_edge,
                   pll_tree_rollback_t * rollback_info);
 ```
 
@@ -87,7 +87,7 @@ Applies a SPR move (subtree pruning and regrafting) to the tree by prunning `p_e
 ##### `pll_utree_NNI`
 
 ```C
-int pll_utree_NNI(pll_utree_t * edge,
+int pll_utree_NNI(pll_unode_t * edge,
                   int type,
                   pll_tree_rollback_t * rollback_info);
 ```
@@ -107,9 +107,9 @@ Applies a NNI move (nearest neighbor interchange) to the tree by interchanging t
 ##### `pll_utree_traverse_apply`
 
 ```C
-int pll_utree_traverse_apply(pll_utree_t * root,
-                             int (*cb_pre_trav)(pll_utree_t *, void *),
-                             int (*cb_post_trav)(pll_utree_t *, void *),
+int pll_utree_traverse_apply(pll_unode_t * root,
+                             int (*cb_pre_trav)(pll_unode_t *, void *),
+                             int (*cb_post_trav)(pll_unode_t *, void *),
                              void *data);
 ```
 
@@ -137,7 +137,7 @@ If both functions are defined, the calls are still executed in the described ord
 ##### `pll_utree_is_tip`
 
 ```C
-inline int pll_utree_is_tip(pll_utree_t * node);
+inline int pll_utree_is_tip(pll_unode_t * node);
 ```
 
 Returns true if `node` is a tip.
@@ -145,7 +145,7 @@ Returns true if `node` is a tip.
 ##### `pll_utree_set_length`
 
 ```C
-inline void pll_utree_set_length(pll_utree_t * edge,
+inline void pll_utree_set_length(pll_unode_t * edge,
                                  double length);
 ```
 Sets the length of the `edge` node.
@@ -154,7 +154,7 @@ Sets the length of the `edge` node.
 
 ```C
 double pll_utree_compute_lk(pll_partition_t * partition,
-                            pll_utree_t * tree,
+                            pll_unode_t * tree,
                             unsigned int params_index,
                             unsigned int freqs_index,
                             int update_pmatrices,
@@ -166,7 +166,7 @@ Computes the likelihood directly from a tree structure, rooted at `tree` without
 ##### `pllmod_utree_serialize`
 
 ```C
-pll_utree_t * pllmod_utree_serialize(pll_utree_t * tree, 
+pll_utree_t * pllmod_utree_serialize(pll_unode_t * tree, 
                                      unsigned int tip_count);
 ```
 
@@ -177,7 +177,7 @@ Returns an array of `2*tip_count - 2` (i.e., the number of nodes), but all point
 ##### `pllmod_utree_expand`
 
 ```C
-pll_utree_t * pllmod_utree_expand(pll_utree_t * serialized_tree,
+pll_utree_t * pllmod_utree_expand(pll_unode_t * serialized_tree,
                                   unsigned int tip_count);
 ```
 
