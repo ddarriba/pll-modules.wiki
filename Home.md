@@ -20,7 +20,7 @@ On top of that, a few rules apply to the modular structure.
 ## Modules
 | Module    | Prefix       | Description             | API |
 |-----------|--------------|-------------------------|-------------------------|
-| [binary](../Binary-Module)    | pllmod_bin_  | Binary I/O | [API Reference](../API-Reference-(Binary-Module)) |
+| [binary](Binary-Module)    | pllmod_bin_  | Binary I/O | [API Reference](../API-Reference-(Binary-Module)) |
 | [msa](../Msa-Module)       | pllmod_msa_  | MSA management | [API Reference](../API-Reference-(Msa-Module)) |
 | [optimize](../Optimize-Module)  | pllmod_opt_  | Optimization algorithms | [API Reference](../API-Reference-(Optimize-Module)) |
 | [tree](../Tree-Module)      | pllmod_tree_ | Tree management | [API Reference](../API-Reference-(Tree-Module)) |
